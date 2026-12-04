@@ -13,6 +13,46 @@ const TEMPLATE_PATH = path.join(BLOG_DIR, '_post-template.html');
 const INDEX_TEMPLATE_PATH = path.join(BLOG_DIR, '_index-template.html');
 const DATA_PATH = path.join(BLOG_DIR, 'posts-data.json');
 const INDEX_PATH = path.join(ROOT, 'kalpataru-diaries.html');
+// Social-preview tags need absolute URLs, so take the site's origin from the
+// GitHub Pages CNAME file rather than hard-coding the domain a second time.
+const SITE_URL = `https://${fs.readFileSync(path.join(ROOT, 'CNAME'), 'utf8').trim()}`;
+
+// Escape a value for use inside a double-quoted HTML attribute.
+function escapeAttr(value) {
+    return String(value)
+        .replaceAll('&', '&amp;')
+        .replaceAll('"', '&quot;')
+        .replaceAll('<', '&lt;')
+        .replaceAll('>', '&gt;');
+}
+
+// Open Graph / Twitter card tags for a post's <head>.
+//
+// Without these, link-preview scrapers (Slack, iMessage, Facebook, etc.) guess
+// an image from the page body, typically the first <img> in the post. These
+// tags point them at the post's `thumb` from posts-data.json instead, i.e. the
+// same image the kalpataru-diaries index shows for it.
+function renderSocialMeta(post) {
+    const tags = [
+        ['property', 'og:type', 'article'],
+        ['property', 'og:site_name', 'Kalpataru Diaries'],
+        ['property', 'og:title', post.title],
+        ['property', 'og:url', `${SITE_URL}/blog/${post.slug}`],
+        ['property', 'og:image', `${SITE_URL}/${encodeURI(post.thumb)}`],
+        ['property', 'og:image:alt', post.thumbAlt],
+        ['name', 'twitter:card', 'summary_large_image'],
+    ];
+    // The summary is prose that may contain markup; strip tags for a plain-text
+    // description, and leave it out entirely while it's still a placeholder.
+    const summary = (post.summary || '').replace(/<[^>]*>/g, '').trim();
+    if (summary && !summary.startsWith('PLACEHOLDER')) {
+        tags.push(['property', 'og:description', summary]);
+        tags.push(['name', 'description', summary]);
+    }
+    return tags
+        .map(([attr, key, value]) => `    <meta ${attr}="${key}" content="${escapeAttr(value)}">`)
+        .join('\n');
+}
 
 function renderPostNav(prev, next) {
     const prevHtml = prev
@@ -61,6 +101,7 @@ function build() {
         const postNav = renderPostNav(prev, next);
 
         const html = template
+            .replace('{{SOCIAL_META}}', () => renderSocialMeta(post)) // function form: no $-pattern expansion
             .replaceAll('{{TITLE}}', post.title)
             .replaceAll('{{DATE}}', post.date)
             .replace('{{CONTENT}}', content)
