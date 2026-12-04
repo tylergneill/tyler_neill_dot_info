@@ -20,6 +20,10 @@ A pre-push git hook (`scripts/hooks`, wired via `make install-hooks`) rejects th
 
 `kalpataru-diaries.html` itself is a **generated file** too, just like `blog/*.html` — do not hand-edit it. It's built from `blog/_index-template.html` (the page shell — header, intro paragraph — plus a `{{BLOG_LIST}}` placeholder) and `posts-data.json` (which supplies the list of `<li>` entries). To change the shell (intro text, header), edit `blog/_index-template.html`; to change a post's index entry, edit `posts-data.json` and rerun `make blog`.
 
+`blog-kalpataru-diaries/` holds hand-written redirect stubs for the old Squarespace URLs (`/blog-kalpataru-diaries/<slug>` → `/blog/<slug>`), so links cited elsewhere don't 404. Not generated; don't delete them. A new post needs no stub there.
+
+Each generated post's `<head>` gets Open Graph / Twitter card tags from `posts-data.json` (`renderSocialMeta` in `scripts/build-blog.js`): `og:image` is the post's `thumb`, so link previews show the same image as the index. Thumbs close to 1.91:1 (e.g. 1200×630) preview best; square or tall ones get cropped in large previews.
+
 The banner image on every post is fixed by the template (`page-header-blog` CSS class → `images/dall-e/kalpataru-tree-logo.png`); there is no per-post custom banner. The old per-post `background-image` style is a pre-refactor pattern — don't add it to new posts.
 
 The canonical ordered list for the index page is `blog/posts-data.json` — `kalpataru-diaries.html`'s `<li>` list is generated from it by `make blog`.
