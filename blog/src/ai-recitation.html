@@ -1,11 +1,15 @@
             <!-- DRAFT (written with Claude, Dec 11, 2026). Screenshots marked TODO below still need to be taken. -->
 
             <p>
-                For years now, <a href="https://skrutable.info" target="_blank">Skrutable</a> has offered a small but much-loved extra: once it identifies a verse's meter, it lets you listen to a model recording of that meter, recited by one of several generous reciters (<a href="https://skrutable.info/reciters" target="_blank">learn more about them here</a>). These recordings are a great way to get a meter "in your ear." But they are recordings of <em>other</em> verses. What I've always really wanted is to hear <em>my</em> verse, the one I just pasted in, chanted in that same melody.
+                In February 2021, just after I first put <a href="https://skrutable.info" target="_blank">Skrutable</a> online, I sent the link to my friend Ben Williams. He wrote back that same evening. He had tried it on a verse from Utpaladeva's <em>Īśvarapratyabhijñākārikā</em> (4.16, <em>iti prakaṭito mayā sughaṭa eṣa mārgo navo…</em>), and Skrutable had told him it was in pṛthvī. "Now all I need to know is how to recite pṛthvī," he wrote. "Can you add melodies for each one?"
             </p>
 
             <p>
-                This week, that started working. Skrutable can now (in an experimental, local-only build) take any verse whose meter it has identified, pick a reciter's recording of that meter, and give back a new recitation of the new verse, in the reciter's melody. The remarkable part is that it does this from a <em>single</em> example recording, with no training at all. Here's how we got there.
+                I loved the idea, and I was so excited about it that within five days I had banged out a prototype: once Skrutable found a verse's meter, a little player popped up with model recordings of that meter by several generous reciters (<a href="https://skrutable.info/reciters" target="_blank">learn more about them here</a>). That player is still one of Skrutable's most-loved features. But even then I knew it was only half of what Ben had asked for. It played a teacher reciting <em>some</em> verse in the meter, not <em>his</em> verse. Hearing the verse you just pasted in, chanted in that same teacher's melody, was out of reach, and I remember looking forward to the day when AI would finally make that extrapolation possible.
+            </p>
+
+            <p>
+                Nearly six years later, that day has come. Skrutable can now (in an experimental, local-only build) take any verse whose meter it has identified, pick a reciter's recording of that meter, and give back a new recitation of the new verse, in the reciter's melody. The remarkable part is that it does this from a <em>single</em> example recording, with no training at all. Here's how we got there.
             </p>
 
             <h2>Background: Vāgdhenu and Other Options</h2>
@@ -86,25 +90,29 @@
             <h2>A Tiny Demo</h2>
 
             <p>
-                In the experimental build, the feature lives right under Skrutable's familiar melody player. After identifying a verse's meter, pick a reciter in the "Meter Melody Type Recited by" row as usual. A second row, "AI Recitation in Voice," lets you pick one of Gemini's voices; click Recite, and a few seconds later the new recitation plays.
+                In the experimental build, the feature lives right under Skrutable's familiar melody player. After identifying a verse's meter, pick a reciter in the "Meter Melody Type Recited by" row as usual. Just below it, pick one of Gemini's voices, enter your Gemini API key, and click "Recite this verse in the selected melody (AI)". A few seconds later, the new recitation plays.
             </p>
 
-            <!-- TODO(Tyler): screenshot of the main page after Identify, showing the melody player row and the "AI Recitation in Voice" row with the Recite button. Save as images/my_project_screenshots/skrutable-recitation-panel.png -->
+            <p>
+                Under the player, three fold-out sections show what went into it: the pitch graph above, for every line of your verse; the exact prompt that was sent to Gemini; and a sargam (Sa Re Ga) transcription of the reciter's melody, mapped onto the syllables of your verse.
+            </p>
+
+            <!-- TODO(Tyler): screenshot of the main page after Identify, showing the melody player row and the recite row (voice, API key, "Recite this verse in the selected melody (AI)"). Save as images/my_project_screenshots/skrutable-recitation-panel.png -->
             <figure>
                 <img src="../images/my_project_screenshots/skrutable-recitation-panel.png" alt="Skrutable's AI recitation row under the melody player">
                 <figcaption>The AI recitation row, under the usual melody player</figcaption>
             </figure>
 
-            <!-- TODO(Tyler): optional second screenshot, e.g. the panel with a recitation playing, or a different meter/reciter. Save as images/my_project_screenshots/skrutable-recitation-playing.png -->
+            <!-- TODO(Tyler): second screenshot, e.g. a recitation playing with the pitch graph section opened. Save as images/my_project_screenshots/skrutable-recitation-playing.png -->
             <figure>
-                <img src="../images/my_project_screenshots/skrutable-recitation-playing.png" alt="A new verse being recited in a reciter's melody">
-                <figcaption>A new verse, recited in the chosen reciter's melody</figcaption>
+                <img src="../images/my_project_screenshots/skrutable-recitation-playing.png" alt="A new verse recited in a reciter's melody, with its pitch graph opened">
+                <figcaption>A new verse, recited in the chosen reciter's melody, with its pitch graph opened</figcaption>
             </figure>
 
             <h2>What's Next</h2>
 
             <p>
-                For now, this runs only on my own machine. Bringing it to the public site will work much like Skrutable's OCR: you'll bring your own Gemini API key, enter it in a field, and the recitation will run on your own account. Because the reciters' recordings are analyzed ahead of time, the server itself doesn't need any heavy audio libraries.
+                For now, this runs only on my own machine. Bringing it to the public site will work much like Skrutable's OCR: you bring your own Gemini API key (that's what the key field is for), and the recitation runs on your own account. The key is sent with each request and never stored. Because the reciters' recordings are analyzed ahead of time, the server itself doesn't need any heavy audio libraries.
             </p>
 
             <p>
