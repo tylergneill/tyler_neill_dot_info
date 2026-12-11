@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reciting Any Verse in a Teacher's Melody - Kalpataru Diaries</title>
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Kalpataru Diaries">
+    <meta property="og:title" content="Reciting Any Verse in a Teacher's Melody">
+    <meta property="og:url" content="https://tylerneill.info/blog/ai-recitation">
+    <meta property="og:image" content="https://tylerneill.info/images/my_project_screenshots/skrutable-recitation-pitch.png">
+    <meta property="og:image:alt" content="Pitch of a reciter and of an AI recitation, syllable by syllable">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta property="og:description" content="Skrutable can now chant a new verse in a reciter's melody, from a single example recording.">
+    <meta name="description" content="Skrutable can now chant a new verse in a reciter's melody, from a single example recording.">
+    <script>
+        (function() {
+            var t = localStorage.getItem('theme');
+            if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            document.documentElement.setAttribute('data-theme', t);
+        })();
+    </script>
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="icon" href="../images/dall-e/favicon_light.png" media="(prefers-color-scheme: light)">
+    <link rel="icon" href="../images/dall-e/favicon_dark.png" media="(prefers-color-scheme: dark)">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Open+Sans:wght@400;500;600&family=Tiro+Devanagari+Sanskrit&display=swap" rel="stylesheet">
+</head>
+<body>
+    <script src="../header.js"></script>
+
+    <div class="page-header page-header-blog">
+        <h1>Reciting Any Verse in a Teacher's Melody</h1>
+        <p style="margin-top: 1rem; opacity: 0.9;">December 11, 2026</p>
+    </div>
+
+    <article class="page-content">
+        <div class="container blog-post-content">
+            <!-- DRAFT (written with Claude, Dec 11, 2026). Screenshots marked TODO below still need to be taken. -->
+
+            <p>
+                For years now, <a href="https://skrutable.info" target="_blank">Skrutable</a> has offered a small but much-loved extra: once it identifies a verse's meter, it lets you listen to a model recording of that meter, recited by one of several generous reciters (<a href="https://skrutable.info/reciters" target="_blank">learn more about them here</a>). These recordings are a great way to get a meter "in your ear." But they are recordings of <em>other</em> verses. What I've always really wanted is to hear <em>my</em> verse, the one I just pasted in, chanted in that same melody.
+            </p>
+
+            <p>
+                This week, that started working. Skrutable can now (in an experimental, local-only build) take any verse whose meter it has identified, pick a reciter's recording of that meter, and give back a new recitation of the new verse, in the reciter's melody. The remarkable part is that it does this from a <em>single</em> example recording, with no training at all. Here's how we got there.
+            </p>
+
+            <h2>Background: Vāgdhenu and Other Options</h2>
+
+            <p>
+                The most serious existing effort I know of is <a href="https://prathosh.in/vagdhenu/" target="_blank">Vāgdhenu</a> ("the wish-cow of speech"), a Sanskrit chant text-to-speech system by Prof. Prathosh at the Indian Institute of Science, Bengaluru (code on <a href="https://github.com/prathoshap/vagdhenu" target="_blank">GitHub</a>, weights on <a href="https://huggingface.co/prathoshap/vagdhenu" target="_blank">Hugging Face</a>). It's an impressive piece of work: built on AI4Bharat's IndicF5 (a ~337M-parameter flow-matching model) plus NVIDIA's BigVGAN vocoder, it chants ślokas with metrically aware durations, and it has already been used to produce hours of finished recitation, including the <em>Mahābhārata Tātparya Nirṇaya</em> and the whole <em>Śrīmad Bhāgavatam</em>. Its write-up is also refreshingly candid about the central difficulty: the model's prosody is "text-driven, not designable," and the main levers for melody are a reference clip and a voice-steering fine-tune.
+            </p>
+
+            <p>
+                Vāgdhenu seemed like exactly the right starting point, since in principle you hand it a reference clip and it copies the voice, svara, and pace. In practice, it didn't pan out for what I wanted. It is a single-speaker system that is quite specific to its own training setup and reference bank, and it didn't take on the melody of an arbitrary reciter's recording in the way I was hoping. It's also heavy for a web tool: around 4&nbsp;GB of memory while loaded, plus a GPU or Apple silicon to run at a reasonable speed.
+            </p>
+
+            <p>
+                I also looked around at the commercial options. ElevenLabs doesn't do Sanskrit. Google's Lyria music model takes text and images but no reference audio, so it can't copy a melody. Suno's "Covers" feature tries to keep a melody from uploaded audio, but has no official API. And OpenAI's TTS is speech, not chant.
+            </p>
+
+            <p>
+                The surprise was Google's Gemini TTS (<code>gemini-3.8-flash-tts</code>). Given a carefully written style prompt spelling out the long and short syllables of a verse as beats, with pauses at the caesuras, it chanted with the right rhythm and a clearly chant-like delivery. It got basically everything right <em>except</em> the melody: it simply doesn't follow named notes. Asked to sing Sa Re Ga, it sings something, but not that.
+            </p>
+
+            <h2>The Approach: Let Each Tool Do What It's Good At</h2>
+
+            <p>
+                So the trick was to split the problem. Gemini handles pronunciation, voice, and rhythm. Classical signal processing handles the pitch. And Skrutable's meter analysis is the glue, because a shared meter is exactly what makes position-for-position mapping between two different verses valid: syllable 7 of one śārdūlavikrīḍita line is a short syllable in the same place in the tune as syllable 7 of any other.
+            </p>
+
+            <ol>
+                <li><strong>Hear the model recording.</strong> The reciter's pitch and loudness are tracked (with the Harvest tracker from the <a href="https://github.com/mmorise/World" target="_blank">WORLD</a> vocoder) and stored ahead of time as small data files, about 20&nbsp;KB per recording.</li>
+                <li><strong>Cut it into syllables.</strong> Using Skrutable's scansion of the meter, the recording is cut into its syllables. This is the hardest step, and it's done two ways: once by sharing out beats between the reciter's pauses (long = 2 beats, short = 1), and once by looking for the recording's own consonant and loudness edges. To choose between the two without any hand-labeled answer, it checks which cut makes the verse's lines agree: in most meters, all four lines share one tune, so a good cut gives four lines whose pitch contours look alike, and a bad cut doesn't. Free (anceps) syllables, like each line's last, are allowed to go either way. Over 18 test recordings, this check raised the agreement score from 0.60 to 0.79.</li>
+                <li><strong>Ask Gemini to chant.</strong> Skrutable writes the style prompt automatically from its scansion of the <em>new</em> verse: its syllables, long or short, with the reciter's pauses, to be chanted on one level note. Gemini sends back a flat but well-timed chant.</li>
+                <li><strong>Put the melody on.</strong> Gemini's audio is cut into syllables the same way, and the WORLD vocoder re-renders it with each syllable's pitch replaced by the reciter's own pitch curve over the matching syllable, stretched to fit and moved into Gemini's register. Slides, turns, and little scoops come along, not just the notes. Gemini's voice, pronunciation, and timing are kept.</li>
+            </ol>
+
+            <p>
+                Here's what that looks like for the first line of a śārdūlavikrīḍita verse, recited on Madhura Godbole's melody. The red line is her recording of a different verse; the dashed gray line is what Gemini sent back; the blue line is the result after re-pitching. Each column is one syllable of the new verse.
+            </p>
+
+            <figure>
+                <img src="../images/my_project_screenshots/skrutable-recitation-pitch.png" alt="Pitch of the reciter, of Gemini's flat chant, and of the re-pitched result, syllable by syllable">
+                <figcaption>Reciter (red), Gemini as it came back (gray), and the re-pitched result (blue), one column per syllable</figcaption>
+            </figure>
+
+            <p>And here's how it sounds, before and after:</p>
+
+            <figure>
+                <audio controls preload="none" src="../audio/recitation-gemini-flat.mp3"></audio>
+                <figcaption>Gemini's chant, as it came back</figcaption>
+            </figure>
+
+            <figure>
+                <audio controls preload="none" src="../audio/recitation-repitched.mp3"></audio>
+                <figcaption>The same chant, re-pitched onto Madhura Godbole's melody</figcaption>
+            </figure>
+
+            <h2>A Tiny Demo</h2>
+
+            <p>
+                In the experimental build, the feature lives right under Skrutable's familiar melody player. After identifying a verse's meter, pick a reciter in the "Meter Melody Type Recited by" row as usual. A second row, "AI Recitation in Voice," lets you pick one of Gemini's voices; click Recite, and a few seconds later the new recitation plays.
+            </p>
+
+            <!-- TODO(Tyler): screenshot of the main page after Identify, showing the melody player row and the "AI Recitation in Voice" row with the Recite button. Save as images/my_project_screenshots/skrutable-recitation-panel.png -->
+            <figure>
+                <img src="../images/my_project_screenshots/skrutable-recitation-panel.png" alt="Skrutable's AI recitation row under the melody player">
+                <figcaption>The AI recitation row, under the usual melody player</figcaption>
+            </figure>
+
+            <!-- TODO(Tyler): optional second screenshot, e.g. the panel with a recitation playing, or a different meter/reciter. Save as images/my_project_screenshots/skrutable-recitation-playing.png -->
+            <figure>
+                <img src="../images/my_project_screenshots/skrutable-recitation-playing.png" alt="A new verse being recited in a reciter's melody">
+                <figcaption>A new verse, recited in the chosen reciter's melody</figcaption>
+            </figure>
+
+            <h2>What's Next</h2>
+
+            <p>
+                For now, this runs only on my own machine. Bringing it to the public site will work much like Skrutable's OCR: you'll bring your own Gemini API key, enter it in a field, and the recitation will run on your own account. Because the reciters' recordings are analyzed ahead of time, the server itself doesn't need any heavy audio libraries.
+            </p>
+
+            <p>
+                The other big lever is the recordings themselves. The output can only be as good as the model recording and how cleanly it can be cut into syllables, and some of the current recordings are much easier for the system than others (Madhura Godbole's and H.V. Nagaraja Rao's are especially clean). So I'll be asking my former teacher Sadananda Das and others for new recordings made with this use in mind, and I'll be collecting careful transcriptions of the verses recited in each, which make the syllable cutting much more reliable.
+            </p>
+
+            <p>
+                It's honestly a little startling to hear a verse no one has ever recited this way come back in a familiar teacher's melody. I can't wait to share it more widely.
+            </p>
+            <div class="post-nav">
+                <a href="2026-q3-quarterly">&larr; 2026 Q3 Quarterly<span class="post-nav-date">October 13, 2026</span></a>
+                <span></span>
+            </div>
+        </div>
+    </article>
+
+    <script src="../footer.js"></script>
+</body>
+</html>
