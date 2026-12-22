@@ -62,6 +62,14 @@
             </p>
 
             <p>
+                A second, complementary effort appeared just this October: <a href="https://arxiv.org/abs/2610.26929" target="_blank">ShlokaDhara</a>, by Harshal Kausadikar, Onkar Susladkar, Prathmesh Choudhari, Vedangi Deshpande, Ismini Lourentzou, and Sparsh Mittal (<a href="https://shlokadhara.vercel.app/" target="_blank">audio samples here</a>). Where Vāgdhenu is first and foremost a system, ShlokaDhara is first and foremost a dataset: 43 hours of recited verse from 19 speakers (11 male, 8 female), across more than 50 texts and about 20 meters, gathered from YouTube (with the background sitar, flute, and vīṇā stripped out by Meta's HTDemucs) and from recordings made by Sanskrit speakers. Its explicit aim is what the authors point out Vāgdhenu's 5.3-hour, single-speaker corpus lacks: the <em>same</em> meter recited to many <em>different</em> tunes, by many voices, which is also exactly the idea behind Skrutable's reciters page. They fine-tune seven off-the-shelf TTS models on it and find that Coqui's <a href="https://arxiv.org/abs/2406.04904" target="_blank">XTTS-v2</a> sounds best. At inference time, as with Vāgdhenu, the model is given the new verse plus a reference recitation chosen by meter, and takes its voice and style from that.
+            </p>
+
+            <p>
+                Two things in the paper especially resonated with me. One is how they checked the meter: they scanned each test verse with Hrishikesh Terdalkar and Arnab Bhattacharya's <a href="https://arxiv.org/abs/2209.14924" target="_blank">Chandojñānam</a> meter identifier, then marked every syllable boundary by hand in Praat, and found that the model's heavy syllables came out about 1.55 times as long as its light ones (the textbook ratio is 2:1, but real speech generally compresses it). The other is that they had to do this by hand at all, because, as they put it, "standard automated aligners degrade significantly on the complex phrasing of stylized Sanskrit chant." That's the same wall I ran into with syllable cutting, below. For my purposes, the main differences are that ShlokaDhara's melody is learned and implicit rather than copied syllable by syllable from one particular reciter, that the corpus is about three-quarters Bhagavad Gītā (and so heavily anuṣṭubh), and that the dataset and code are announced but not yet released.
+            </p>
+
+            <p>
                 I also looked around at the commercial options. ElevenLabs doesn't do Sanskrit. Google's Lyria music model takes text and images but no reference audio, so it can't copy a melody. Suno's "Covers" feature tries to keep a melody from uploaded audio, but has no official API. And OpenAI's TTS is speech, not chant.
             </p>
 
