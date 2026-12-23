@@ -1,0 +1,492 @@
+            <p>
+                It's fully bewildering how many things are happening in the Sanskrit DH space right now,
+                in large part because AI has lowered the barrier for innovation.
+                Some of it is definitely out over its skis:
+                a lot of hype and slick UX but little real contribution.
+                Not that I begrudge people their excitement;
+                it really is super fun to vibe-code something like this into existence in a matter of days,
+                using data and open-source software you can get online for free.
+                I just have my academic priorities and scruples.
+                That said, there is definitely what I would call substantial data and tooling work happening, too.
+            </p>
+
+            <p>
+                In this second, much larger Tidbits post (compare <a href="tidbits-1">the first</a> from back in July),
+                I want to again highlight some especially noteworthy things I've been noticing,
+                this time in the second half of 2026,
+                as always with a focus on the practical.
+                I also want to touch a bit on the hype-y and slop-y stuff,
+                because it might also help some people to know what it might be ok to pay <em>less</em> attention to.
+                The items fall into three groups:
+            </p>
+            <ol>
+                <li>aggregators with reading environments,</li>
+                <li>software text-processing services, and</li>
+                <li>visualizations.</li>
+            </ol>
+
+            <hr>
+
+            <h2>1. Aggregators with reading environments</h2>
+
+            <p>
+                (As a non-AI baseline for this category, with its very minimalistic plaintext reading area, consider
+                <a href="https://searchable-sanskrit-library.org/" target="_blank">SALSa</a>.)
+            </p>
+
+            <hr>
+
+            <h3><a href="https://sarit.indology.info/" target="_blank">New SARIT search</a></h3>
+
+            <figure>
+                <img src="../images/misc_screenshots/sarit-corpora-search.png" alt="SARIT Corpora Search home page">
+                <figcaption>SARIT Corpora Search</figcaption>
+            </figure>
+
+            <p>
+                Dominik Wujastyk used Claude to whip up a new interface for SARIT,
+                and he's moved into aggregating, too:
+                SARIT's search now covers GRETIL, UT Dharmaśāstra, and the Haṭha Yoga Project texts, as well.
+                Each search hit is citable by the underlying Git commit — nice touch.
+            </p>
+
+            <hr>
+
+            <h3><a href="https://vmlt.in/" target="_blank">Vande Mataram Library (VMLT)</a></h3>
+
+            <figure>
+                <img src="../images/misc_screenshots/vmlt-library.png" alt="Vande Mataram Library home page">
+                <figcaption>Vande Mataram Library</figcaption>
+            </figure>
+
+            <p>
+                This is my next target for Sāgarasaṅgama after the two Atlases currently in progress
+                (GRETIL and Jain eLibrary).
+                As of this writing, this collection has 28,890 items with PDFs, of which 8,832 have (ostensibly raw) OCR text.
+                Many are from the old Digital Library of India.
+                This site is also notable for its searchable
+                <a href="https://vmlt.in/ncc" target="_blank">New Catalogus Catalogorum</a>,
+                with the text shown beside the page scans.
+                Finally, it boasts a slick presentation of DCS corpus data.
+                Definitely one to watch.
+            </p>
+
+            <hr>
+
+            <h3><a href="https://scriptle.org/" target="_blank">Scriptle</a> (for example)</h3>
+
+            <figure>
+                <img src="../images/misc_screenshots/scriptle.png" alt="Scriptle reading page for Jābāladarśana Upaniṣad, śloka 4">
+                <figcaption>Scriptle's reading view: verse, transliteration, and translation</figcaption>
+            </figure>
+
+            <p>
+                This kind of new creation is cropping up like dandelions.
+                Take a professional with AI skills, an interest in Sanskrit,
+                and some disposable income for token and server costs.
+                Boom, it's another Sanskrit site with hundreds or thousands of texts
+                and a bunch of linguistics widgets to play with.
+                First and foremost, the user interface is smooth to look at and use.
+                Very quickly though, there tends to be too much copy and too many features —
+                obvious natural results of giving AI a long leash.
+                The text material is generally spiritually oriented,
+                and the focus is on helping people understand and reflect.
+                There's auto-generated grammatical analysis, translation, etc., etc.,
+                using some combination of commercial AI and open-source software.
+                As long as these projects properly cite their sources,
+                I think they are amazing demonstrations of creative joy in Sanskrit.
+                When they don't cite, and when they start selling courses and subscription features,
+                I absolutely loathe them as adding obnoxious noise to the world.
+                I'm sure I'm only aware of the tip of the exponentially growing iceberg,
+                but even that runs the gamut.
+            </p>
+
+            <p>
+                The one featured here in a positive light, Scriptle, is actually middle-of-the-road, relatively speaking.
+                I just happened to encounter its creator, Ram Vangapalli, through my work at Muktabodha,
+                and when I looked at it, I thought, "Oh, nice, this isn't terrible,"
+                and I appreciated that, in exchange for conscientious use of one item from Muktabodha's library,
+                he went out of his way to feed some helpful information back upstream to us.
+                His site has a few hundred items, seemingly hand-picked, with voluminous AI-generated metadata for each item.
+                It does all the linguistic-y things, works well, invites social interaction,
+                and only gently gestures at donation support.
+                One notable nicety is that I think it uses real human audio for course content.
+            </p>
+
+            <p>
+                Two years ago, a site like this would have been completely inconceivable.
+                The fact that we're not completely amazed by something like this, because it's already somehow a dime a dozen,
+                is the interesting fact.
+                So far, I think Ram is proceeding with respect and caution, and I wish him well.
+            </p>
+
+            <hr class="half">
+
+            <p>
+                On the other end of the spectrum, there's
+                <a href="https://learn-sanskrit.org/" target="_blank">learn-sanskrit.org</a>
+                (not to be confused with Arun's <a href="https://learnsanskrit.org" target="_blank">learnsanskrit.org</a>!).
+                You wouldn't know it from just exploring the site,
+                but it's literally just a souped-up scrape of Sanskrit Documents.
+                (I confirmed the extent of the copying myself.)
+                Its <a href="https://learn-sanskrit.org/copyright-and-reuse/" target="_blank">copyright and reuse page</a>
+                dutifully credits Cologne for its Apte dictionary data,
+                but says nothing about Sanskrit Documents and the years of volunteer labor behind it.
+                I know for a fact that it didn't get permission from Sanskrit Documents to copy,
+                but then it has the gall to say that permission is required
+                for copying substantial parts from <em>them!</em>
+                AND they constantly push donation pop-ups in your face.
+                I'm not saying the site doesn't look nice and have interesting features.
+                But here, plagiarism and money-grubbing are too central.
+                May all discerning users ignore it.
+            </p>
+
+            <hr>
+
+            <h3><a href="https://www.sanskritexplorer.com/" target="_blank">Sanskrit Voyager</a></h3>
+
+            <figure>
+                <img src="../images/misc_screenshots/sanskrit-voyager.png" alt="Sanskrit Voyager reading view of the Pātañjalayogaśāstra, with the dictionary panel open for yogānuśāsana">
+                <figcaption>Sanskrit Voyager: click a word in the text to get its grammatical analysis and dictionary entry</figcaption>
+            </figure>
+
+            <p>
+                Back in the world of academics,
+                here we have another <a href="https://www.sanskritexplorer.com/docs/about" target="_blank">personal project</a>,
+                described in an <a href="https://aclanthology.org/2025.emnlp-demos.18" target="_blank">EMNLP 2025 demo paper</a>.
+                It offers a single search box for reading texts, looking up words,
+                finding parallel passages — really a phrase search, with results ranked by number of shared lemmata —
+                and asking natural-language questions of the corpus.
+                Its <a href="https://www.sanskritexplorer.com/docs/sanskrit_travelogue" target="_blank">corpus</a>
+                counts over 12,000 "unique" texts,
+                even though it double-counts GRETIL and Dharmanexus,
+                and about 70% of the count are tiny ones from — yep, again —
+                <a href="https://sanskritdocuments.org/" target="_blank">Sanskrit Documents</a>.
+                I think if this site revises its statement of what it covers, it's fine and good.
+            </p>
+
+            <p>
+                Will I use it? No, I'm not the intended audience. But I do like the vibe.
+            </p>
+
+            <hr>
+
+            <h3><a href="https://indike.org/pramana/" target="_blank">indike.org/pramāṇa</a></h3>
+
+            <figure>
+                <img src="../images/misc_screenshots/indike-pramana.png" alt="indike.org Pramāṇa database home page">
+                <figcaption>Pramāṇa on indike.org</figcaption>
+            </figure>
+
+            <p>
+                Indike.org's <em>pramāṇa</em> is a database of Indian literature in Sanskrit, Pāli, Prakrit, and Tamil.
+                It is stupidly large: cataloging over 280,000 works, about 76,000 of them with text, and many with translations.
+                It has OCRed a lot of content with seemingly decent Gemini models
+                (see <a href="https://indike.org/pramana/about#collab-economics" target="_blank">some details here</a>),
+                and it has a liberal <a href="https://indike.org/pramana/about/api" target="_blank">API</a>
+                that, e.g., could be used to download that OCR data in bulk(!).
+                It also has a lot of quantitative experiments,
+                like its <a href="https://indike.org/pramana/lab" target="_blank">Lab</a>
+                and its <a href="https://indike.org/pramana/timeline" target="_blank">Timeline</a>
+                (see more on which below).
+            </p>
+            <p>
+                Its creator also uses the same site to publish openly partisan political writing,
+                e.g. a book casting "Left-liberalism and Muslim supremacism" as "Great Parasitic Ideologies."
+                If you want to look for yourself, it's linked from the
+                <a href="https://indike.org/" target="_blank">indike.org</a> front page, but I don't recommend it.
+            </p>
+
+            <p>
+                I find this project totally exhausting every time I bring myself to look at it.
+                On the one hand, it's clearly a kind of AI slop.
+                There's so much content, presented so oracularly,
+                I'm not sure what human actually wants to use this.
+                I doubt that even the creator himself can use it without using AI.
+                Speaking as a scholar, I wouldn't trust any analysis yet.
+            </p>
+
+            <p>
+                That all said, there is a lot here. Could some of it be useful to some people? Sure, I guess so.
+                But to me, this project is the epitome of the <em>jigīṣu</em> vibe:
+                "one Sanskrit site to rule them all."
+                (Why is this field nearly all dudes, by the way? I want more women-created projects!)
+                So, personally, I'll ignore this one until I find a need for whatever digitized material it's producing
+                that isn't found in better shape somewhere else.
+                (Claimed on <a href="https://indike.org/pramana/about/list/first-text" target="_blank">this page</a>
+                are over six thousand items said to be the "first digital text we know of".)
+            </p>
+
+            <hr>
+
+            <h2>2. Software text-processing services</h2>
+
+            <p>
+                Moving on, let's look at some projects that focus on a new kind of software service.
+            </p>
+
+            <hr>
+
+            <h3><a href="https://dharmamitra.org/ocr" target="_blank">Dharmamitra OCR</a></h3>
+
+            <figure>
+                <img src="../images/misc_screenshots/dharmamitra-ocr.png" alt="Dharmamitra OCR page">
+                <figcaption>Dharmamitra OCR</figcaption>
+            </figure>
+
+            <p>
+                Dharmamitra's OCR service now runs on its own open model,
+                <a href="https://huggingface.co/buddhist-nlp/mitra-sanskrit-ocr" target="_blank">mitra-sanskrit-ocr</a>
+                (<a href="https://list.indology.info/pipermail/indology/2026-December/062679.html" target="_blank">announcement</a>).
+                It is a fine-tune of Surya-OCR-2 —
+                a 650M-parameter transformer-based vision-language model plus a separate transformer for line detection —
+                trained on about 37,000 pages of printed Sanskrit,
+                and in the team's tests it beats Google Cloud Vision.
+                The previous option based on Gemini Flash models is now gone.
+                For running <code>mitra-sanskrit-ocr</code> locally (only the cost of CPU and electricity, yay!),
+                a llama.cpp build is included to help us Mac users.
+            </p>
+            <p>
+                In my own brief test, output was quite good, with two caveats:
+                running locally was faster, but still quite slow; a multi-hundred-page item took hours even on my nice machine.
+                Also, it fugued out on some pages, and the web app errored out on a few twenty-page chunks, returning nothing.
+                I'm curious to keep trying it, but for now I'm still more comfortable with Sarvam Vision
+                (<a href="https://skrutable.info/ocr" target="_blank">via Skrutable</a>) as my go-to workhorse —
+                the more complex, 3B-parameter, "state-space" vision-language model still just feels more reliable for my work.
+            </p>
+
+            <hr>
+
+            <h3><a href="https://sushrutaproject.github.io/saktumiva2-editor/" target="_blank">Saktumiva Editor</a></h3>
+
+            <figure>
+                <img src="../images/misc_screenshots/saktumiva-editor.png" alt="Saktumiva editor overview page">
+                <figcaption>Saktumiva Editor</figcaption>
+            </figure>
+
+            <p>
+                Dominik Wujastyk built this friendlier front end to Charles Li's
+                <a href="https://chchch.github.io/saktumiva/docs/" target="_blank">Saktumiva 2</a>.
+                It lets you work passage by passage through edition text, manuscript transcriptions, and apparatus,
+                with collation in the background and a one-click PDF of the edition.
+                It runs locally and has a
+                <a href="https://sushrutaproject.github.io/saktumiva2-editor/docs/tutorial.html" target="_blank">tutorial</a>.
+                I haven't tested it yet, but Charles' Saktumiva has long since proven itself,
+                and I expect that Dom has done a good job at making it even more accessible.
+            </p>
+
+            <hr>
+
+            <h3><a href="https://drdhaval2785.github.io/manuscribe/" target="_blank">Manuscribe</a></h3>
+
+            <figure>
+                <img src="../images/misc_screenshots/manuscribe.png" alt="Manuscribe home page">
+                <figcaption>Manuscribe</figcaption>
+            </figure>
+
+            <p>
+                Dhaval Patel's in-browser tool takes you from manuscript PDF to OCR, then to a diplomatic edition,
+                and finally to a critical edition, with all data kept on your own computer.
+                It exports to TEI (the Saktumiva subset), LaTeX, PDF, and more
+                (<a href="https://list.indology.info/pipermail/indology/2026-December/062710.html" target="_blank">announcement</a>).
+                I haven't yet had time to test it and compare it to others in the HTR space,
+                but this one does finally pique my interest.
+            </p>
+
+            <hr>
+
+            <h3><a href="https://viewer.veda-ai.org/" target="_blank">Veda Text–Image Viewer</a></h3>
+
+            <figure>
+                <img src="../images/misc_screenshots/veda-viewer.png" alt="Veda Text–Image Viewer: RV 1.50.6a selected in the e-text and highlighted on page 41 of Aufrecht's edition">
+                <figcaption>Veda Text–Image Viewer: a Ṛgveda pāda located and highlighted on its page in Aufrecht's edition</figcaption>
+            </figure>
+
+            <p>
+                Pick a passage in a Vedic e-text, and this viewer opens the matching page in several printed editions,
+                with the passage highlighted.
+                It's presented as a UI tool for Vedic material, but the alignment underneath (OCR plus edit-distance matching)
+                has nothing Vedic about it: its import page also lined up a KSTS print of Vāmadeva's Janmamaraṇavicāra
+                with its GRETIL e-text, accurately everywhere I checked, and the result is plain, reusable JSON.
+                A command-line version, taking any PDF and e-text with any OCR, would be even more useful.
+                I'm not the audience for a web UI here, but the engine is worth watching.
+            </p>
+
+            <hr>
+
+            <h3><a href="https://lexicon.dharmamitra.org/" target="_blank">MITRA Lexicon</a></h3>
+
+            <figure>
+                <img src="../images/misc_screenshots/mitra-lexicon.png" alt="MITRA Lexicon: Sanskrit–English sentence pairs attesting pratītyasamutpāda as dependent origination">
+                <figcaption>MITRA Lexicon: sentence pairs behind the rendering of <em>pratītyasamutpāda</em> as "dependent origination"</figcaption>
+            </figure>
+
+            <p>
+                It's hard to overstate how huge this accomplishment is.
+                Practically: Look up a Sanskrit word and see every English, Tibetan, and Chinese rendering
+                that translators chose for it, ranked by frequency.
+                Each attestation is backed by a full sentence pair.
+                It's a working dictionary auto-generated from an aligned corpus of texts and translations.
+                Astounding.
+                More in the
+                <a href="https://dharmamitra.org/blog/2026-12-18-mitra-lexicon" target="_blank">blog post</a> and
+                <a href="https://arxiv.org/abs/2610.25934" target="_blank">paper</a>.
+            </p>
+
+            <hr>
+
+            <h3><a href="https://sanskritsahitya.org/" target="_blank">Sanskrit Sahitya</a></h3>
+
+            <figure>
+                <img src="../images/misc_screenshots/sanskrit-sahitya.png" alt="SanskritSahitya.org search results listing mandākrāntā verses across texts">
+                <figcaption>SanskritSahitya.org: every <em>mandākrāntā</em> verse in the corpus, grouped by text</figcaption>
+            </figure>
+
+            <p>
+                Ok, Antariksh Bothale's library of classical Sanskrit texts isn't actually new.
+                And it mostly seems like the projects in the "Aggregators with reading environments" section above:
+                it aggregates texts mostly from other places, makes improvements, and adds on niceties, including
+                (in some cases) AI <em>anvaya</em>s and chapter summaries.
+                There's one feature, however, that makes this a unique resource in my mind,
+                and that is its ability to link users from a given verse type to all of the corpus's verses of that type.
+                It's not a radical idea, and it's done mechanically (with Skrutable, as it happens),
+                but I still don't know anywhere else that does this, and I love it as a pedagogical tool.
+                You find this by typing the verse name into the search bar.
+                Also, there's a very software-y feel to the whole project.
+                His textual improvements are all tracked in Git, for example.
+                I only wish that the individual texts had better metadata,
+                especially when it comes to indicating the printed-edition source.
+            </p>
+
+            <hr>
+
+            <h3><a href="https://prakrit.info/meter" target="_blank">Sanskrit meters on prakrit.info</a></h3>
+
+            <figure class="pair">
+                <div>
+                    <img src="../images/misc_screenshots/prakrit-meter-svagata.png" alt="Guide entry for svāgatā: description, pattern, and definitions from Piṅgala, the Nāṭyaśāstra, and other handbooks, each with an 'in the text' link">
+                    <img src="../images/misc_screenshots/prakrit-meter-pingala.png" alt="Digitized Piṅgala Chandaḥsūtra, with sūtra 6.23 defining svāgatā highlighted among its neighbors">
+                </div>
+                <figcaption>Andrew Ollett's Sanskrit meters site: the Guide entry for <em>svāgatā</em> (left), and its "in the text" link into the digitized Piṅgala (right)</figcaption>
+            </figure>
+
+            <p>
+                Similarly, another low-tech but effective arrangement of metrical data:
+                Years ago, Andrew Ollett compiled a guide to Sanskrit meter
+                (formerly at prakrit.info/vrddhi/meter/),
+                containing comprehensive definitions, schematic patterns, recited examples, and citation of original sources.
+                More recently, he used Claude to quickly digitize a shelf of Sanskrit and Kannada metrical handbooks —
+                Piṅgala, the Vṛttaratnākara, Hemacandra, Jayakīrti, etc. —
+                and then cross-reference a redone version of the <a href="https://prakrit.info/meter/guide" target="_blank">Guide</a>
+                to the newly digitized handbooks.
+                Bravo, sir. Every teacher should direct their students here.
+                I'll make sure Skrutable starts linking here before long.
+            </p>
+
+            <hr>
+
+            <h3><a href="https://sanchaya.rasowshi.us/" target="_blank">Sañcaya</a></h3>
+
+            <figure>
+                <img src="../images/misc_screenshots/sanchaya-search.png" alt="Sañcaya help page (left) and search results for ādikāvya (right)">
+                <figcaption>Sañcaya search (for humans)</figcaption>
+            </figure>
+
+            <p>
+                Sañcaya, from Sunder Chakravarty and CAHC, is a
+                <a href="https://github.com/cahcblr/sanchaya" target="_blank">working collection</a>
+                of several thousand Indic text files,
+                organized by subject. It draws on GRETIL, Sanskrit Wikisource, DCS, and others,
+                and has fast full-text search built with
+                <a href="https://github.com/suchakr/sanchaya-zoekt" target="_blank">Zoekt</a>.
+            </p>
+
+            <p>
+                Perhaps most interesting is the paired project
+                <a href="https://github.com/suchakr/patra-darpan" target="_blank">Patra Darpaṇa</a>,
+                an MCP ("Model Context Protocol") service aimed at helping AI assistants
+                search the texts and related scholarship together, with citations —
+                an interesting AI-forward model for other corpus-based projects.
+            </p>
+
+            <hr>
+
+            <h2>3. Visualizations</h2>
+
+            <p>
+                Finally, a small number of primarily visual stories,
+                which I'm partial to.
+                I'm honestly surprised there aren't more of these.
+            </p>
+
+            <hr>
+
+            <h3><a href="https://sushrutaproject2.github.io/blog/2026/asset-traces/" target="_blank">Traces of the Suśrutasaṃhitā</a></h3>
+
+            <figure>
+                <img src="../images/misc_screenshots/susruta-traces.png" alt="Traces of the Suśrutasaṃhitā visualization, partway from the Nepalese version to the vulgate">
+                <figcaption>Traces of the Suśrutasaṃhitā, partway through the animation, with one passage's word-level changes shown on hover</figcaption>
+            </figure>
+
+            <p>
+                Dominik Wujastyk's animation shows every word of the Suśrutasaṃhitā's Nepalese version against the vulgate,
+                so you can see what medieval commentators and editors kept, altered, and added.
+                It is modeled on Ben Fry's <a href="https://www.benfry.com/traces/" target="_blank">visualization</a>
+                of the six editions of Darwin's <em>Origin of Species</em>.
+            </p>
+
+            <hr>
+
+            <h3><a href="https://dharmamitra.github.io/sanskrit-dating/" target="_blank">dharmamitra.github.io/sanskrit-dating</a></h3>
+
+            <figure>
+                <img src="../images/misc_screenshots/sanskrit-dating-map.png" alt="Computed chronology of Sanskrit literature: texts plotted by genre and estimated date">
+                <figcaption>A computed chronology of Sanskrit literature</figcaption>
+            </figure>
+
+            <p>
+                Sebastian Nehrdich and Dharmamitra built a computed chronology of Sanskrit literature.
+                It infers relative order from the direction of borrowing between texts
+                and anchors that order to externally dated works.
+                The result is an interactive map with a credible interval for each text
+                (<a href="https://github.com/dharmamitra/sanskrit-dating" target="_blank">code</a>).
+                The method is clearly documented.
+            </p>
+
+            <hr>
+
+            <h3><a href="https://indike.org/pramana/timeline" target="_blank">indike.org's Pramāṇa Timeline</a></h3>
+
+            <figure>
+                <img src="../images/misc_screenshots/indike-pramana-timeline.png" alt="indike.org Pramāṇa timeline view">
+                <figcaption>The Pramāṇa timeline</figcaption>
+            </figure>
+
+            <p>
+                Similarly, the same Pramāṇa database mentioned above
+                has been laid out by date range and genre from 1600 BCE to 1600 CE.
+                You can switch between dating schemes, or filter to texts that are actually readable on the site.
+                The default scheme comes from the site's own Bayesian model,
+                <a href="https://anumana.indike.org/" target="_blank">Anumāna</a>,
+                but that model only dates 170 core works;
+                its inferential method is laid out on a
+                <a href="https://anumana.indike.org/#model" target="_blank">detailed technical page</a>,
+                but there's no public code and no paper.
+                Most of the 2,000-odd works on the default timeline (<a href="https://indike.org/pramana/timeline" target="_blank">indike.org/pramana/timeline</a>)
+                inherit their dates from related texts or other sources;
+                <em>that</em> code is public on GitHub, for those who want more detail.
+            </p>
+
+            <h2>Conclusion</h2>
+
+            <p>
+                Seriously, what a time to be alive. So many people are working hard,
+                applying technology and using their imagination.
+                But the information overload is real.
+                Are we still doing the actual work of reading?
+                Will the next generation?
+                Who is most enthusiastically using AI as a force multiplier, and to what ends?
+                Questions of meaning and purpose abound.
+                Trying to keep up with all this,
+                I feel the AI angst, big-time.
+            </p>
