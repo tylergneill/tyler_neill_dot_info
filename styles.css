@@ -831,6 +831,24 @@ img {
     margin: 0 auto;
 }
 
+.blog-post-content figure.pair > div {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+}
+
+.blog-post-content figure.pair img {
+    flex: 1 1 0;
+    min-width: 0;
+    width: 100%;
+}
+
+@media (max-width: 700px) {
+    .blog-post-content figure.pair > div {
+        flex-direction: column;
+    }
+}
+
 .blog-post-content ul.no-marker {
     list-style: none;
     padding-left: 0;
@@ -860,7 +878,7 @@ img {
     margin: 2rem auto;
 }
 
-.blog-post-content hr[half] {
+.blog-post-content hr.half {
     width: 50%;
     height: 2px;
     margin: 2.5rem auto;
