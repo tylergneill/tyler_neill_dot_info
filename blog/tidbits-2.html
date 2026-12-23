@@ -336,26 +336,13 @@
             </figure>
 
             <p>
-                Pick a passage in a Vedic e-text, and this viewer opens the corresponding page in several printed editions side by side,
-                with the passage highlighted (e.g., Weber's and the Chowkhamba Śatapatha Brāhmaṇa).
-                The links come from OCR plus edit-distance alignment of each scanned edition against the e-text.
-            </p>
-
-            <p>
-                It's presented as a Vedic tool, but I think the more interesting thing here is the alignment itself,
-                which has nothing inherently Vedic about it.
-                The site's "your PDF and text" import page also lined up a non-Vedic print
-                (Vāmadeva's Janmamaraṇavicāra, KSTS 1918) with its GRETIL e-text accurately everywhere I spot-checked.
-                And this alignment is available underneath as plain JSON (page numbers, region boxes, scores, provenance),
-                usable apart from the viewer.
-                If this were generalized and freed from the UI — say, a command-line tool that takes any PDF and e-text,
-                with whatever OCR you already have, and outputs documented, reusable alignment data —
-                I think it could be of even more utility.
-            </p>
-
-            <p>
-                Again, I personally don't want to go to a website to do this kind of alignment,
-                but I think I'm not the intended audience.
+                Pick a passage in a Vedic e-text, and this viewer opens the matching page in several printed editions,
+                with the passage highlighted.
+                It's presented as a Vedic tool, but the alignment underneath (OCR plus edit-distance matching)
+                has nothing Vedic about it: its import page also lined up a KSTS print of Vāmadeva's Janmamaraṇavicāra
+                with its GRETIL e-text, accurately everywhere I checked, and the result is plain, reusable JSON.
+                A command-line version, taking any PDF and e-text with any OCR, would be even more useful.
+                I'm not the audience for a web UI here, but the engine is worth watching.
             </p>
 
             <hr>
@@ -510,7 +497,11 @@
                 Similarly, the same Pramāṇa database mentioned above
                 has been laid out by date range and genre from 1600 BCE to 1600 CE.
                 You can switch between dating schemes, or filter to texts that are actually readable on the site.
-                The method is laid out on a detailed technical page, but there's no public code and no paper.
+                The default scheme comes from the site's own Bayesian model,
+                <a href="https://anumana.indike.org/" target="_blank">Anumāna</a>,
+                but that model only dates 170 core works;
+                most of the 2,000-odd works on the default timeline (<a href="indike.org/pramana/timeline" target="_blank">indike.org/pramana/timeline</a>) inherit their dates from related texts or other sources.
+                The inferential method is laid out on a <a href="https://anumana.indike.org/#model" target="_blank">detailed technical page</a>, but there's no public code and no paper.
             </p>
 
             <h2>Conclusion</h2>
@@ -521,7 +512,10 @@
                 But the information overload is real.
                 Are we still doing the actual work of reading?
                 Will the next generation?
-                Questions of real meaning abound.
+                Who is most enthusiastically using AI as a force-multiplier, and to what ends?
+                Questions of meaning and purpose abound.
+                Trying to keep up with all this,
+                I feel the AI angst, big-time.
             </p>
             <div class="post-nav">
                 <a href="2026-q3-quarterly">&larr; 2026 Q3 Quarterly<span class="post-nav-date">October 13, 2026</span></a>
